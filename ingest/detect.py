@@ -13,4 +13,6 @@ def tür_belirle(yol: Path) -> str:
         return "pptx"
     if baş.startswith(b"\xff\xd8") or baş.startswith(b"\x89PNG"):
         return "resim"
+    if yol.suffix.lower() == ".txt" and b"\x00" not in baş:   # düz metinde sıfır bayt olmaz
+        return "txt"
     raise ValueError(f"Desteklenmeyen format: {yol.name}")
