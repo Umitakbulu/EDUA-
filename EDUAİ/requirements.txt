@@ -1,0 +1,10 @@
+pymupdf
+python-pptx
+pytesseract
+pillow
+fastapi
+uvicorn
+python-multipart
+# Ayrıca Tesseract programı ve Türkçe dil paketi gerekir:
+#   Ubuntu/Debian: sudo apt install tesseract-ocr tesseract-ocr-tur
+#   Windows/Mac: Tesseract'ı kur, kurulumda "Turkish" dilini seç
