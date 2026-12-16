@@ -1,0 +1,22 @@
+# Python sanal ortam
+bin/
+lib/
+include/
+pyvenv.cfg
+.venv/
+venv/
+
+# Python önbellek
+__pycache__/
+*.pyc
+
+# Expo / Node
+node_modules/
+.expo/
+dist/
+
+# Sistem / editör
+.DS_Store
+.idea/
+.vscode/
+.env
