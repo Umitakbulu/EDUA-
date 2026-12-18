@@ -13,7 +13,7 @@ from pathlib import Path
 from fastapi import Body, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 
-from ai import ModelHatası, özetle
+from ai import ModelHatası, sohbet, özetle
 from ingest import not_işle
 
 İZİN_VERİLEN = {".pdf", ".pptx", ".jpg", ".jpeg", ".png", ".txt"}
@@ -80,5 +80,16 @@ def özetle_metin(metin: str = Body(..., embed=True)):
         raise HTTPException(422, "Metin boş.")
     try:
         return özetle(metin)
+    except ModelHatası as hata:
+        raise HTTPException(503, str(hata))
+
+
+@app.post("/sohbet")
+def sohbet_et(metin: str = Body(...), mesajlar: list[dict] = Body(...)):
+    """Kayıtlı bir not hakkında öğrenciyle sohbet eder."""
+    if not metin.strip() or not mesajlar:
+        raise HTTPException(422, "Not metni ve mesaj gerekli.")
+    try:
+        return sohbet(metin, mesajlar)
     except ModelHatası as hata:
         raise HTTPException(503, str(hata))
