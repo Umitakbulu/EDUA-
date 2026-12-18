@@ -17,11 +17,16 @@ def sor(istek: str, sistem: str = "") -> str:
         mesajlar.append({"role": "system", "content": sistem})
     mesajlar.append({"role": "user", "content": istek})
 
+    return konus(mesajlar)
+
+
+def konus(mesajlar: list[dict]) -> str:
+    """Tüm sohbet geçmişini modele gönderir."""
     veri = json.dumps({
         "model": MODEL,
         "messages": mesajlar,
         "stream": False,
-        "options": {"temperature": 0.2},
+        "options": {"temperature": 0.2, "num_ctx": 8192},
     }).encode("utf-8")
     req = urllib.request.Request(
         f"{OLLAMA_URL}/api/chat", data=veri, headers={"Content-Type": "application/json"}
